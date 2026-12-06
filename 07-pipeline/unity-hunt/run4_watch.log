@@ -1,0 +1,16 @@
+02:18:45 run: 
+02:18:45 
+02:20:03 run: 
+02:20:03 
+02:21:33 STEPS: Set up job=success ; Check out the world repo=success ; Convert manifests to Placements.lua=success ; Download Unity Hub=success ; Install Unity Hub silently=success ; Install Unity 2022.3.30f1 via Unity Hub (headless)=null ; Try Studio Hub install (UNVERIFIED, optional)=null ; Assemble project staging folder=null ; Upload project staging as artifact=null ; MANUAL STEP (stub): create/open project in Studio Hub=null ; MANUAL STEP (stub): owner signs in to Highrise inside Unity=null ; MANUAL STEP (stub): Play-test, then Upload=null ; Summary=null ; Post Check out the world repo=null
+02:21:33 RUNPAGE: 
+02:23:06 STEPS: Set up job=success ; Check out the world repo=success ; Convert manifests to Placements.lua=success ; Download Unity Hub=success ; Install Unity Hub silently=success ; Install Unity 2022.3.30f1 via Unity Hub (headless)=null ; Try Studio Hub install (UNVERIFIED, optional)=null ; Assemble project staging folder=null ; Upload project staging as artifact=null ; MANUAL STEP (stub): create/open project in Studio Hub=null ; MANUAL STEP (stub): owner signs in to Highrise inside Unity=null ; MANUAL STEP (stub): Play-test, then Upload=null ; Summary=null ; Post Check out the world repo=null
+02:23:06 RUNPAGE: 
+02:24:39 STEPS: Set up job=success ; Check out the world repo=success ; Convert manifests to Placements.lua=success ; Download Unity Hub=success ; Install Unity Hub silently=success ; Install Unity 2022.3.30f1 via Unity Hub (headless)=null ; Try Studio Hub install (UNVERIFIED, optional)=null ; Assemble project staging folder=null ; Upload project staging as artifact=null ; MANUAL STEP (stub): create/open project in Studio Hub=null ; MANUAL STEP (stub): owner signs in to Highrise inside Unity=null ; MANUAL STEP (stub): Play-test, then Upload=null ; Summary=null ; Post Check out the world repo=null
+02:24:39 RUNPAGE: 
+02:26:12 STEPS: Set up job=success ; Check out the world repo=success ; Convert manifests to Placements.lua=success ; Download Unity Hub=success ; Install Unity Hub silently=success ; Install Unity 2022.3.30f1 via Unity Hub (headless)=null ; Try Studio Hub install (UNVERIFIED, optional)=null ; Assemble project staging folder=null ; Upload project staging as artifact=null ; MANUAL STEP (stub): create/open project in Studio Hub=null ; MANUAL STEP (stub): owner signs in to Highrise inside Unity=null ; MANUAL STEP (stub): Play-test, then Upload=null ; Summary=null ; Post Check out the world repo=null
+02:26:12 RUNPAGE: 
+02:27:46 STEPS: Set up job=success ; Check out the world repo=success ; Convert manifests to Placements.lua=success ; Download Unity Hub=success ; Install Unity Hub silently=success ; Install Unity 2022.3.30f1 via Unity Hub (headless)=success ; Try Studio Hub install (UNVERIFIED, optional)=skipped ; Assemble project staging folder=success ; Upload project staging as artifact=success ; MANUAL STEP (stub): create/open project in Studio Hub=success ; MANUAL STEP (stub): owner signs in to Highrise inside Unity=success ; MANUAL STEP (stub): Play-test, then Upload=success ; Summary=success ; Post Check out the world repo=success ; Complete job=success
+02:27:46 RUNPAGE: 
+02:27:46 ALL STEPS TERMINAL
+WATCHER DONE 02:27:49

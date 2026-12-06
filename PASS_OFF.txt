@@ -1,0 +1,299 @@
+Monster House world - notes for whoever picks this up
+
+These are working notes about a project that is mid-flight. The owner
+goes by LJ. He is out of usage right now, so these notes exist so the
+work can continue without him having to explain anything. His part in
+all of this is small on purpose: he signs in to things himself when a
+sign-in is needed, and everything else is the assistant's job. He gave
+a standing order that still stands: when the world is finished and
+checked, deploy it - upload and publish - without waiting for another
+go-ahead from him. He repeated that order tonight, November 23, 2026,
+and added that getting it live so he can walk into it in the game is
+the priority.
+
+What the project is
+
+It is a world for the game Highrise (highrise.game), not a regular
+room. It recreates the house from the Monster House movie, about as
+close as the tools allow. The playable space is the front yard. The
+house itself stands in the background looking angry, with glowing
+orange windows for eyes, a porch that forms an open mouth with
+splintered teeth, a crooked smoking chimney, bare twisted trees, and
+warning signs on the lawn. The sky is stormy with lightning, and the
+main light on players is cold moonlight. The only warm light in the
+scene comes from the house itself. The front door is a teleport:
+walk up, tap, and you are inside the house, where the game floor is -
+poker, blackjack, rock paper scissors, trivia, and a radio booth. A
+second door inside teleports you back out to the yard.
+
+Signing in, and where things live
+
+The project files live on GitHub, in a public repository called
+monster-house-world under the account lawrencej2423-bot. The address
+is github.com/lawrencej2423-bot/monster-house-world. Signing in there
+is done through Google, with the owner's Gmail, lawrence.j2423@gmail
+.com. He types his own password; no password for anything is written
+down anywhere in this project, and that is deliberate.
+
+The world is being built on a Windows computer rented from Amazon,
+an EC2 instance nicknamed Monster House Studio. Its instance ID is
+i-05a00e41468f1f56b, it sits in the us-east-2 region, and its public
+address is 3.20.221.183. The Amazon account number is 092338123520
+and it runs on a free plan with a hundred dollars of credit. Signing
+in to Amazon works through the free plan page, aws.amazon.com/free,
+using the button that says start building in console, which uses his
+Builder ID. Signing in as a root user with the email address does not
+work on this account, so there is no point retrying that route. The
+instance costs roughly eighteen cents an hour while it runs, paid
+from the credit, so it should be stopped when nobody is working on
+it, because storage keeps costing a little even when it is off.
+
+The desktop of that Windows machine is reached through Amazon's
+Fleet Manager remote desktop in a browser. The Windows username is
+Administrator. The password was generated on the machine itself and
+is kept in Amazon's Parameter Store under the name
+/EC2Rescue/Passwords/i-05a00e41468f1f56b, which is where it can be
+read when access is set up. One quirk matters a lot: the password has
+to be typed character by character into the Fleet Manager form.
+Pasting it corrupts it and the sign-in fails, even though the
+password itself is correct. These sessions last about an hour, and
+if a second session connects, the first one gets pushed out, though
+whatever was open on the Windows desktop stays open.
+
+The Unity project on that machine is in the Documents folder, under
+Highrise Studio, Projects, MonsterHouse. The Unity version in use is
+6000.0.67f1. Some published guides still name an older version; the
+live Studio Hub asks for this one, and everything here is built
+around it. The scene file is Assets, Template, Scenes, Room.unity.
+A copy of the GitHub repository sits on the machine at C MonsterHouse
+repo, and backups of important files are kept in C MonsterHouse
+backups. The owner has already signed in to Unity on that machine
+himself, and the free Personal licence is active.
+
+The one sign-in that has never happened yet is Highrise itself,
+inside Unity. There is a button in the Unity toolbar labelled HR
+Sign in. That is the owner's moment when the upload reaches it: he
+signs in as his game account, LJAAYY. Nobody else can do that step
+for him, and nothing about it is stored anywhere.
+
+Where the build stands right now
+
+The world is built. An editor script stamped all the placements into
+the scene: 202 objects placed, one skipped on purpose (the spawn
+point, which already existed), and nothing missing. It is saved in
+the scene under an object called BuiltWorld, and it has been seen
+standing in Play mode - the yard, the house front, the inside game
+floor, the storm sky, the moon, and the lightning rig all show up,
+with no errors in the console.
+
+The spawn point sits at 20, 0, 3 in the yard, which is where the
+design always wanted it. Earlier it was sitting at the template
+default of 0, 0, 0; that was caught and fixed.
+
+The yard door works, proven by watching where the character ends
+up in Play, which is the only reliable way to judge a teleport. It
+is an invisible object at the scene root called TeleportDoor_Yard,
+at 20, 0, 22.6; stepping into it puts the character inside the
+house at 220, 0, 3, and it has fired every time.
+
+The way back out needs one repair, and the details matter. The exit
+door did fire once, in this exact arrangement: an invisible fresh
+object at the scene root named TeleportDoor_InteriorExit, at 220,
+0, 1, carrying the door script and a tap handler, with the door
+script's table keyed by that same name, and the visible door inside
+the house renamed TeleportDoor_InteriorExit_Visual so the names
+never collided. Afterwards the arrangement was tidied up: the
+trigger object and the script's table entry were both renamed to
+ExitDoor_Trigger, and the visible door took the name
+TeleportDoor_InteriorExit back. Since that rename, the exit door
+has not fired - including in a careful test where the spawn
+position was set to 220, 0, 0.9, read back in the inspector to
+confirm it had really taken, and the character still stayed inside.
+So the rename is not a proven success and should not be kept just
+because it looks tidier. The proven move is to put the names back
+exactly as they were when it fired - trigger object and script
+table both TeleportDoor_InteriorExit, visible door
+TeleportDoor_InteriorExit_Visual - and test again the same way.
+That exact arrangement is the one that worked; copy it, don't
+improvise around it.
+
+Shared helper modules are attached to an object called WorldBuilder:
+the builder script, the placements module, and two modules named
+CardStationShared and PartyGameCommon. PartyGameCommon's position
+tables were corrected to the inside-the-house coordinates (the games
+moved indoors, which means plus 200 on the X axis compared with the
+original yard positions), and that correction is already deployed.
+
+The main poker table is wired, saved, and verified in the scene
+file: its game script, a tap handler, and a second collider set as
+a trigger covering the table's footprint as a presence ring, with
+the table's original solid collider left untouched. Whether a tap
+on the table actually reaches that script is still an open
+question. A click test was attempted and was inconclusive: the
+character cannot be driven around in the editor preview, the
+camera's clicks are imprecise in the dark scene, and the character
+was standing about 21 units from the table, well outside tap
+range, so the clicks proved nothing either way. Do not treat
+either answer as settled. A fair test needs the character spawned
+within a step or two of the table, the same spawn-and-check method
+the doors were proven with.
+
+Things that were learned the hard way
+
+Game scripts belong on fresh objects created at the scene root.
+Objects stamped into the scene by the builder look identical, but a
+door script on one of those stamped copies never fired, while the
+same script on a fresh object fires every time. The stamped objects
+are best treated as visuals only. This was checked thoroughly -
+layer, active state, and enabled state were all the same - so treat
+it as a rule of this project even though the underlying reason is
+not fully understood.
+
+A few engine facts shape everything here. The instantiate call only
+accepts prefab assets, not objects that already exist in a scene.
+Creating a new empty object from script at runtime does not work in
+this runtime, despite older documentation suggesting an idiom for
+it. A module script is only found by the require call when it is
+attached to an active object in the scene, and its values are read
+as fields on it; the placements module exposes its list that way.
+This is why the world was built into the scene ahead of time with an
+editor script instead of being assembled while the game runs. The
+old runtime builder is still attached but does nothing now; a clean
+Play reports zero placed, everything skipped, zero errors, and that
+is expected.
+
+Saving the scene has a trick to it. The usual save command does not
+persist through the remote desktop connection. The reliable way is
+to close Unity with the window's close button and choose Save in the
+dialog that says the scene has been modified. Afterwards, the save
+can be confirmed by checking the scene file's modification time and
+contents through Amazon's Run Command.
+
+Typing into Unity through the remote desktop is unreliable in
+specific ways. The 6 key comes out as a 2 in transform fields.
+Backspace sometimes drops. Control-key combinations often do not
+register. So every number typed into the inspector needs to be read
+back and confirmed before pressing Play, and final values are best
+verified in the saved scene file itself. The invalid exit-door
+re-test mentioned above failed for exactly this reason: the spawn
+point's Z value never actually changed, so the character never
+spawned inside the door's area, and the door was blamed unfairly.
+
+Log messages from door-style scripts do not reach the Unity console,
+so teleports are judged by where the character ends up, not by logs.
+Server script messages do reach the console.
+
+None of the game scripts in this project have inspector fields to
+fill in. Each one configures itself from the exact name of the
+object it sits on. Wiring a station means attaching components -
+the script, colliders, a tap handler, sometimes a UI document - and
+nothing else.
+
+The error department
+
+The project has its own error department, and it is part of this
+handoff. It lives inside the repository itself, in the folder named
+09-bug-department, with its automatic routines among the
+repository's workflow files. It runs by itself: every time anything
+is added to the repository it checks the work, and it also sweeps
+on its own every six hours. Small, safe problems it fixes by
+itself. Anything bigger, it writes up as an issue naming the exact
+file and place, and it closes the issue once things are clean. It
+has already run clean from end to end, and it keeps running no
+matter who is doing the building, because it belongs to the
+repository rather than to any one assistant. Its word is part of
+the project's record: anything it has flagged is a path not to go
+down, and whoever continues should check whether it has any open
+issues before changing things.
+
+The owner added one more duty to the department on the evening of
+November 23, after a build was called done from counts and logs
+alone and the pictures, when he finally saw them, showed something
+else entirely: the department now includes a screenshot checker.
+Anything visual is not done until a real screenshot of it exists,
+taken during the session that did the work, and until the
+assistant continuing this project has actually looked at the
+picture and said honestly what it shows. Numbers say where things
+are; only a picture says what they look like. A claim with no
+picture behind it is unverified, and a picture labelled as
+something it is not is worse than no picture at all.
+
+What remains to be done
+
+One more instruction from the owner, the evening of November 23,
+and it is the last step of the whole job: when every task in this
+file is done, update this handoff file to the final truth - what
+actually published, the facade verdict from the front capture, the
+door state, the games state, the bot DM queue state - and give the
+updated file to the owner as an attachment in chat, not only as a
+repo push. He asked for the file in his hands at the end.
+
+An update from the owner, the evening of November 23: he decided
+to publish the world tonight without the remaining game wiring -
+his words were "just publish it no games for now", with the games
+to be added later. So tonight's order is: repair the exit door
+(below), one clean check, then upload and publish exactly as the
+deployment section describes. The game wiring further down this
+list is not cancelled; it simply moves to the next update, using
+the same wiring and the same objects, with nothing rebuilt.
+
+First, repair the exit door by restoring the exact naming
+arrangement that fired, as described above, and prove it the same
+way. Then finish wiring the remaining stations, in
+the order laid out in the wiring plan document (it lives in the
+project papers as WIRING_PLAN.md). In short: the overflow poker
+table at 207.5, 0, 11; the main blackjack table at 219, 0, 18; the
+player-versus-player blackjack table at 219, 0, 11, which uses the
+same blackjack script; the party game pieces, which include two new
+empty objects named PartyGameBridge and PartyGameStations, spot
+triggers on the trivia, rock paper scissors, and radio bot stations,
+podium triggers, the rock paper scissors circle, the trivia stage
+screen, and the DJ booth; and three on-screen text displays for rock
+paper scissors, trivia, and radio. If a fair tap test, with the
+character spawned right next to the table, shows that scripts on
+built objects do not receive taps, follow the door
+pattern instead: fresh objects at the scene root carry the scripts
+and triggers, and the built objects stay as visuals. The lightning
+script is already in place; it just needs a look during Play to see
+a strike cycle, which happens every seven to eighteen seconds or so.
+The last wiring step is a full pass: every anchor name present
+exactly once, and one complete loop - spawn in the yard, door into
+the house, visit the stations, door back out.
+
+Then comes the deployment, which the owner has approved twice and
+does not need to be asked about again. Upload from Unity, deal with
+anything the project validator raises, then fill in the listing in
+the Creator Portal using the metadata document in the project papers
+(PORTAL_METADATA.md). The listing name is REAL GAMBLERS, the
+category is Games, the visitor limit is 20, room subscription is
+off, and the version is 1.0.0. Then release the build and publish.
+
+There are only three reasons to stop during deployment. The first
+is the Highrise sign-in described earlier, which is the owner's to
+type. The second is if the name REAL GAMBLERS turns out to be taken;
+choosing a different name is the owner's decision, so stop and tell
+him. The third is any demand for payment or a terms agreement that
+goes beyond the ordinary; this project is free-only throughout, by
+his standing rule.
+
+After publishing, two small things follow. The update log in the
+repository gets its V2 entry (a draft already exists in the project
+papers). And the owner gets his update notes through his in-game
+bot's direct messages, versioned V1, V2, and so on - but both of his
+bots are currently offline and have been since November 2, because
+their sign-in tokens are not stored anywhere and only ever exist in
+the running program's memory. So those messages cannot be sent
+until he provides a token again at a relaunch. Nobody should report
+them as sent before then.
+
+About secrets, plainly: no password, token, or key value is written
+in these notes or anywhere in the repository, and none should ever
+be added. Anything the owner pastes into a chat counts as exposed.
+That is not carelessness; it is the rule that keeps his accounts
+his.
+
+A last note on tone, for whoever continues: LJ likes short, direct
+answers, honest about what was actually verified versus what is
+merely in progress, with a rough time estimate attached to tasks and
+labelled as an estimate. When something fails, say so plainly and
+say what happens next.

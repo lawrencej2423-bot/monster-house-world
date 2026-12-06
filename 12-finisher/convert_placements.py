@@ -295,12 +295,14 @@ def to_lua_module(entries):
         "-- 10-interior). Do not hand-edit; fix the manifest and re-run the",
         "-- converter. Consumed by 05-builder/builder.lua via",
         "-- require(\"Placements\").",
-        "return {",
-        "    placements = {",
+        "-- Highrise module pattern: the data is a non-local GLOBAL on this",
+        "-- module behaviour (require returns the behaviour, not a returned",
+        "-- table). This script must be ATTACHED to an active GameObject in",
+        "-- the scene or require() cannot find it.",
+        "PlacementList = {",
     ]
     for entry in entries:
         lines.append(entry_to_lua(entry) + ",")
-    lines.append("    },")
     lines.append("}")
     lines.append("")
     return "\n".join(lines)
@@ -330,7 +332,7 @@ def main(argv=None):
     if args.out:
         out_path = Path(args.out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(module, encoding="utf-8")
+        out_path.write_text(module, encoding="utf-8", newline="\n")
     else:
         sys.stdout.write(module)
 

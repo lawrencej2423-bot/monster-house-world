@@ -96,3 +96,33 @@ which is exactly why it can be trusted to keep running unattended.
 | `.github/workflows/bug-department.yml` | The department itself: schedule, auto-fix lane, checks, issue reporting. GitHub runs this on its own. |
 | `09-bug-department/auto_fixer.py` | The only hands the department has. Fixes trailing commas + trailing whitespace, logs everything, and refuses (loudly) to touch anything it can't fix safely. Has a `--dry-run` mode that only reports. |
 | `09-bug-department/DEPARTMENT.md` | This charter. |
+
+## The Screenshot Checker (owner's rule, added 2026-11-23)
+
+A standing duty inside this department, ordered by the owner after a
+build was reported "done" from counts and logs alone — and the
+pictures, when the owner finally saw them, showed something else.
+
+**The rule: visual work is never DONE on numbers alone.** Counts,
+positions, scene-file checks, and clean console logs say where things
+are. Only a picture says what they look like.
+
+- Every visual milestone in a desktop/Unity session must include
+  named screenshots captured in that session (for example: the facade
+  from yard level, the interior wide view, each newly wired station),
+  delivered with the run's report.
+- The screenshots must be **looked at** by the reviewing agent and
+  described honestly — what they actually show, including when a view
+  is wrong, missing, dark, or from the wrong place. A capture nobody
+  viewed does not count as a check.
+- A visual claim with no viewed screenshot behind it is reported as
+  **UNVERIFIED**, never as done.
+- Labels must state what the shot actually is — which view, which
+  camera, what was selected. A mislabeled screenshot is a defect in
+  its own right and is logged as one.
+
+Honest limit: this department's GitHub runners cannot see inside
+Unity, so the captures themselves happen in the live desktop session.
+This section binds whoever runs that session and whoever reviews its
+report — the standard is the department's even though the camera work
+is not.

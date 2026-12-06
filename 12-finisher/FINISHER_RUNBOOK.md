@@ -42,8 +42,14 @@ secrets in the repo, ever.**
 
 ## 1. Install Unity Hub + Unity Editor (headless, on the runner)
 
-Highrise pins **Unity 2022.3.30f1** — do not substitute another version.
-**[VERIFIED — Highrise Beginner Guide, Lecture 2]**
+Effective pin (updated 2026-11-23): **Unity 6000.0.67f1** — the live
+Highrise Studio Hub (0.5.2) requires this version to create a project
+("Currently installed: 2022.3.30f1 — Required: 6000.0.67f1") and refuses
+New Project on anything else. Do not substitute another version.
+**[VERIFIED 2026-11-23 — live Studio Hub 0.5.2 requirement dialog]**
+(The older pin, Unity 2022.3.30f1, came from the Highrise Beginner Guide,
+Lecture 2 — that guide still shows 2022.3.30f1 as of 2026-11-23 and is
+stale next to the live app.)
 
 1. Download Unity Hub:
    `https://public-cdn.cloud.unity3d.com/hub/prod/UnityHubSetup-x64.exe`

@@ -1,0 +1,32 @@
+Hi, I'm LJ. Another assistant has been building a game world for me
+and I need you to pick it up from where it left off. Everything about
+the project is written down in my GitHub repository, so please go to
+github.com/lawrencej2423-bot/monster-house-world and read the file
+called START_HERE.md first, then PASS_OFF.txt in the same place. They
+explain what the project is, where everything lives, what is already
+built and tested, and what is left to do.
+
+The main thing I need you to know is where I come in. I do all the
+sign-ins myself, and I'll sign in again with you when we get to each
+one. There are only a few. GitHub signs in through my Google account.
+The Amazon console, where the Windows computer lives that the world
+is built on, signs in through the free plan page using my Builder ID.
+Unity on that computer is already signed in. And Highrise itself,
+inside Unity, gets signed in at upload time - that one hasn't
+happened yet. So whenever we reach one of those screens, just bring
+me to it and wait, and I'll sign in and hand things back to you.
+Nothing about my passwords is written down anywhere, and please
+don't ask me to put one in a chat.
+
+Please also stick to the methods the notes describe as working, and
+don't retry the ones that already failed - the files are honest about
+both, and following them will save us a lot of time. Everything on
+this project is free only, nothing that asks for a card. My standing
+order is that when the world is finished and checked, it gets
+deployed - uploaded and published - without waiting to ask me again.
+Tonight that means finishing everything else first, and at the end
+making sure the world is published so I can walk into it in the game.
+The project also has its own error department that lives inside the
+repository and keeps checking the work by itself - it is included
+with everything else, and anything it has flagged is a path not to
+take.

@@ -96,14 +96,25 @@ end
 -- ----------------------------------------------------------------------------
 local function loadPlacements()
     local ok, mod = pcall(require, "Placements")
-    if ok and type(mod) == "table" then
-        if type(mod.placements) == "table" then
-            return mod.placements, "Placements module (.placements table)"
+    if ok and mod ~= nil then
+        -- Highrise require() returns the module BEHAVIOUR (not a plain Lua
+        -- table); its non-local globals are read as fields on it. The
+        -- Placements module exposes its list as the global PlacementList.
+        local okL, list = pcall(function() return mod.PlacementList end)
+        if okL and type(list) == "table" and #list > 0 then
+            return list, "Placements module (.PlacementList global)"
         end
-        if mod[1] ~= nil then
+        local okP, plist = pcall(function() return mod.placements end)
+        if okP and type(plist) == "table" and #plist > 0 then
+            return plist, "Placements module (.placements table)"
+        end
+        if type(mod) == "table" and mod[1] ~= nil then
             return mod, "Placements module (array)"
         end
         logWarn("Placements module loaded but holds no placements list")
+    end
+    if not ok then
+        logWarn("require('Placements') failed: " .. tostring(mod))
     end
     return EMBEDDED_PLACEMENTS, "embedded fallback (no usable Placements module)"
 end
@@ -294,15 +305,23 @@ local function getOrCreateRoot()
     if ok and created ~= nil then
         return created
     end
+    if not ok then
+        logWarn("GameObject.new('" .. CONFIG.ROOT_NAME .. "') failed: " .. tostring(created))
+    end
     return nil -- parenting is cosmetic; the build continues unparented
 end
 
 local function instantiate(templateObj)
+    -- Highrise API: cloning is Object.Instantiate (there is no
+    -- GameObject.Instantiate in the Highrise class list).
     local ok, obj = pcall(function()
-        return GameObject.Instantiate(templateObj)
+        return Object.Instantiate(templateObj)
     end)
     if ok and obj ~= nil then
         return obj
+    end
+    if not ok then
+        logError("Object.Instantiate failed: " .. tostring(obj))
     end
     return nil
 end

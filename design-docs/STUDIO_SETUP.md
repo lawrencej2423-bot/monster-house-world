@@ -37,9 +37,12 @@ Secondary blockers / friction points:
   the agent can't."
 - **Unity command line tools:** the `hr` commands need them. If they're missing,
   the agent asks before installing them — it does not install silently.
-- **Unity version:** the beginner course states Highrise Studio currently supports
-  **Unity 2022.3.30f1**. Studio Hub's guided setup installs the right Unity +
+- **Unity version:** the live Highrise Studio Hub (0.5.2) requires
+  **Unity 6000.0.67f1** to create a project. Studio Hub's guided setup installs the right Unity +
   Highrise Studio Package; don't hand-pick a different Unity version.
+  (Updated 2026-11-23: the beginner course still states 2022.3.30f1, but that
+  guide page is stale next to the live app, which refuses New Project on
+  anything but 6000.0.67f1.)
 
 ---
 
@@ -52,7 +55,7 @@ Secondary blockers / friction points:
 2. Open Studio Hub and follow its "Getting Started" steps — it walks through
    installing **Unity Hub and the Unity Editor** and the **Highrise Studio Package**.
    (Manual alternative from the docs: install Unity Hub yourself, sign into Unity
-   Hub with a Unity account, then Installs → Install Editor → **2022.3.30f1** —
+   Hub with a Unity account, then Installs → Install Editor → **6000.0.67f1** —
    but the Studio Hub guided route is the recommended one.)
 3. Install **Visual Studio Code** (or another code editor) for scripting.
 4. If using VS Code, install the **Highrise Studio Tools** extension from the
@@ -144,7 +147,7 @@ build before releasing your world."
 ## The exact sequence Jett would follow, end to end
 
 1. Confirm the user has a Windows/Mac computer for Studio (the hard gate above).
-2. User installs Studio Hub → Unity (2022.3.30f1 via Hub guidance) → Highrise
+2. User installs Studio Hub → Unity (6000.0.67f1 via Hub guidance) → Highrise
    Studio Package → VS Code + Highrise Studio Tools extension. *(User's hands;
    Jett can walk them through it step by step.)*
 3. User creates the project in Studio Hub: **New Project → Basic Template** →
