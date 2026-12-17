@@ -119,6 +119,42 @@ Refresh staging anytime: `python3 stage_textures.py` (regenerates
   GnarledTree_Right_Trunk, GnarledBranch_R1/R2, GroveSilhouette_West/East,
   TwistedTree, GnarledTree_West, GnarledTree_East.
 
+### MH_LawnGrass — NEW 2026-12-17, files ready, material to create
+- LJ order 2026-12-17: lawn first, door/teleport deferred until the lawn
+  and walkway look regular.
+- Source: Poly Haven **withered_grass** by Charlotte Baglioni (dead/dry
+  grass, brittle tan blades), https://polyhaven.com/a/withered_grass —
+  **CC0 1.0, no attribution owed**. Downloaded 2026-12-17, 1K JPG.
+- Files: `textures/lawn-grass/withered_grass_diff_1k.jpg` (1024²,
+  1,138,384 B), `withered_grass_nor_gl_1k.jpg` (1024², 1,472,149 B).
+  Staged 1K: `MH_LawnGrass_Diff_1K.jpg`, `MH_LawnGrass_NormalGL_1K.jpg`.
+- Base Color: **dark tint ~0.4× grey (`666666`)** — the raw diffuse is
+  pale sun-bleached tan; the tint + cold moonlight makes it a dark dead
+  night lawn. Judge tint from the in-app shot, adjust 0.35–0.5×.
+- Tiling: start **(8,8)** if assigned to a large ground plane (universal
+  (1,1) would stretch one tile across the whole lawn); (1,1) only if the
+  piece is small. Record final tiling in the session report.
+- **Assign:** the yard ground/lawn piece(s) — verify the exact ground
+  object name in-scene first (earlier note: no yard-ground piece in the
+  build file, ground may be template terrain outside BuiltWorld). If the
+  ground is not assignable, report that instead of inventing a piece.
+
+### MH_Walkway — NEW 2026-12-17, files ready, material to create
+- Source: Poly Haven **concrete_floor_damaged_01** by Rob Tuytel
+  (cracked/chipped/stained dark concrete),
+  https://polyhaven.com/a/concrete_floor_damaged_01 — **CC0 1.0, no
+  attribution owed**. Downloaded 2026-12-17, 1K JPG. (Checked
+  concrete_pavement_02 first — too clean/checkered for Monster House.)
+- Files: `textures/walkway/concrete_floor_damaged_01_diff_1k.jpg`
+  (1024², 596,910 B), `concrete_floor_damaged_01_nor_gl_1k.jpg`
+  (1024², 665,253 B). Staged 1K: `MH_Walkway_Diff_1K.jpg`,
+  `MH_Walkway_NormalGL_1K.jpg`.
+- Base Color: white (diffuse already dark/stained). Tiling: **(2,6)**
+  along a long path piece, (1,1) for slab-sized pieces; record final.
+- **Assign:** walkway/path/sidewalk pieces from spawn to porch — verify
+  exact names in-scene; do not confuse with the yard placeholder
+  duplicates slated for deactivation (white-pillars list).
+
 ### MH_DoorWood — NEW duplicate, no new files
 - Duplicate MH_TrimWood in the editor, Base Color **dark red-brown tint**.
 - **Assign (1):** FrontDoor_Open. (Decision default from S5 run sheet;
@@ -159,13 +195,17 @@ Refresh staging anytime: `python3 stage_textures.py` (regenerates
 
 ## Gaps / honest status (2026-12-17)
 
-- **All 6 texture sets are downloaded and staged at 1K** (12 files in
-  READY_TO_DRAG). Nothing left to grab for the current piece list.
+- **All 8 texture sets are downloaded and staged at 1K** (16 files in
+  READY_TO_DRAG; lawn grass + walkway added 2026-12-17 per LJ's
+  lawn-first order). Nothing left to grab for the current piece list.
 - **Not yet done in Unity:** MH_BrickChimney, MH_Bark, MH_DoorWood,
   MH_SignWood materials don't exist on the box yet; 67 gap pieces above
   are unassigned until the desktop session runs. This doc is prep, not proof.
-- **No yard-ground piece exists** in the build file — ground is template
-  terrain outside BuiltWorld; verify in scene before inventing a material.
+- **Yard ground:** no yard-ground piece in the build file — ground may be
+  template terrain outside BuiltWorld. MH_LawnGrass/MH_Walkway sets are
+  staged ready (2026-12-17); desktop crew must verify the exact
+  ground/walkway object names in-scene before assigning, and report if
+  the ground is not assignable rather than inventing a piece.
 - **Licenses:** every set here is CC0 — **no attribution owed** for any
   texture in this library. (CC-BY OpenGameArt models elsewhere in the
   project — Louis Brady, p0ss, cemkalyoncu — are dressing, not textures,

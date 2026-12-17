@@ -57,6 +57,15 @@ SETS = {
         "tree-bark/*diff*.jpg",
         "tree-bark/*nor_gl*.jpg",
     ),
+    # Lawn-first order 2026-12-17 (Poly Haven CC0, 1K diffuse + NormalGL).
+    "MH_LawnGrass": (
+        "lawn-grass/withered_grass_diff_1k.jpg",
+        "lawn-grass/withered_grass_nor_gl_1k.jpg",
+    ),
+    "MH_Walkway": (
+        "walkway/concrete_floor_damaged_01_diff_1k.jpg",
+        "walkway/concrete_floor_damaged_01_nor_gl_1k.jpg",
+    ),
 }
 # Fallback globs if primary pattern misses (diffuse/normal naming varies).
 FALLBACKS = {

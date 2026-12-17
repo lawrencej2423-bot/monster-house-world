@@ -14,3 +14,7 @@ READY    MH_BrickChimney_Diff_1K.jpg  <- textures/chimney-brick/Bricks073C_1K-JP
 READY    MH_BrickChimney_NormalGL_1K.jpg  <- textures/chimney-brick/Bricks073C_1K-JPG_NormalGL.jpg  [1024x1024 -> 1024x1024]
 READY    MH_Bark_Diff_1K.jpg  <- textures/tree-bark/tree_bark_03_diff_1k.jpg  [1024x1024 -> 1024x1024]
 READY    MH_Bark_NormalGL_1K.jpg  <- textures/tree-bark/tree_bark_03_nor_gl_1k.jpg  [1024x1024 -> 1024x1024]
+READY    MH_LawnGrass_Diff_1K.jpg  <- textures/lawn-grass/withered_grass_diff_1k.jpg  [1024x1024 -> 1024x1024]
+READY    MH_LawnGrass_NormalGL_1K.jpg  <- textures/lawn-grass/withered_grass_nor_gl_1k.jpg  [1024x1024 -> 1024x1024]
+READY    MH_Walkway_Diff_1K.jpg  <- textures/walkway/concrete_floor_damaged_01_diff_1k.jpg  [1024x1024 -> 1024x1024]
+READY    MH_Walkway_NormalGL_1K.jpg  <- textures/walkway/concrete_floor_damaged_01_nor_gl_1k.jpg  [1024x1024 -> 1024x1024]
