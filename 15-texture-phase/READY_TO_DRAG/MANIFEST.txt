@@ -1,0 +1,16 @@
+Monster House READY_TO_DRAG manifest
+Copy every .jpg here into Unity Assets/Textures/, then follow
+TEXTURE_LIBRARY.md (import settings + drag-and-drop order).
+
+READY    MH_Siding_Diff_1K.jpg  <- textures/siding/WoodSiding001_2K-JPG_Color.jpg  [2048x2048 -> 1024x1024]
+READY    MH_Siding_NormalGL_1K.jpg  <- textures/siding/WoodSiding001_2K-JPG_NormalGL.jpg  [2048x2048 -> 1024x1024]
+READY    MH_Shingles_Diff_1K.jpg  <- textures/roof-shingles/roof_slates_02_diff_2k.jpg  [2048x2048 -> 1024x1024]
+READY    MH_Shingles_NormalGL_1K.jpg  <- textures/roof-shingles/roof_slates_02_nor_gl_2k.jpg  [2048x2048 -> 1024x1024]
+READY    MH_PorchWood_Diff_1K.jpg  <- textures/porch-planks/Planks039_2K-JPG_Color.jpg  [2048x1024 -> 1024x512]
+READY    MH_PorchWood_NormalGL_1K.jpg  <- textures/porch-planks/Planks039_2K-JPG_NormalGL.jpg  [2048x1024 -> 1024x512]
+READY    MH_TrimWood_Diff_1K.jpg  <- textures/trim-wood/rough_wood_diff_2k.jpg  [2048x2048 -> 1024x1024]
+READY    MH_TrimWood_NormalGL_1K.jpg  <- textures/trim-wood/rough_wood_nor_gl_2k.jpg  [2048x2048 -> 1024x1024]
+READY    MH_BrickChimney_Diff_1K.jpg  <- textures/chimney-brick/Bricks073C_1K-JPG_Color.jpg  [1024x1024 -> 1024x1024]
+READY    MH_BrickChimney_NormalGL_1K.jpg  <- textures/chimney-brick/Bricks073C_1K-JPG_NormalGL.jpg  [1024x1024 -> 1024x1024]
+READY    MH_Bark_Diff_1K.jpg  <- textures/tree-bark/tree_bark_03_diff_1k.jpg  [1024x1024 -> 1024x1024]
+READY    MH_Bark_NormalGL_1K.jpg  <- textures/tree-bark/tree_bark_03_nor_gl_1k.jpg  [1024x1024 -> 1024x1024]

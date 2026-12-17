@@ -1,0 +1,176 @@
+# Monster House — Texture Library (Texture Manager)
+
+Standing pipeline per LJ's order 2026-12-17: *"somebody manages grabbing
+the fucking textures, so that it's ready to just drag and drop."* The
+Texture Manager crew grabs/preps every set **ahead** of the desktop
+session; the desktop crew never hunts or decides mid-session.
+
+## How the desktop crew uses this (zero hunting)
+
+1. On the box: `git pull` in `C:\MonsterHouse\repo\monster-house-world`.
+2. Copy **every .jpg in `15-texture-phase/READY_TO_DRAG/`** into the Unity
+   project `Assets\Textures\` (Run Command copy; RDP typing is unreliable).
+   These are pre-resized to ≤1024px (Project Validator limit) and named by
+   material, so Object Picker search finds them instantly.
+3. Unity: Assets → Refresh. Set import settings per file type below.
+4. Create/assign materials **GUI / Object Picker only** (hand-written
+   `.mat` files are a proven failure; drag-drop over RDP is unreliable).
+   Read back Element 0 in the Inspector on every assigned piece.
+5. Work the **Drag-and-drop order** at the bottom. Skip + log any piece
+   not found by exact name; never guess-assign.
+6. New texture needed later? Texture Manager downloads CC0 1K
+   diffuse+NormalGL into `textures/<set>/`, adds it to `stage_textures.py`,
+   re-runs it, commits. Desktop crew just pulls again.
+
+Refresh staging anytime: `python3 stage_textures.py` (regenerates
+`READY_TO_DRAG/` + `MANIFEST.txt` from `textures/`).
+
+## Universal settings
+
+- **Diffuse import:** Texture Type **Default**, sRGB **on**, Wrap Mode **Repeat**.
+- **Normal import:** Texture Type **Normal map**, sRGB **off**, Wrap Mode **Repeat**. Apply.
+- **Material:** URP **Lit**, Base Map = diffuse, Normal Map = NormalGL,
+  Base Color per material below, **Metallic 0, Smoothness 0.5, Tiling (1,1)**.
+- Editor rendering proves nothing (box has no GPU) — verdicts come from
+  in-app screenshots only. No viewed picture = UNVERIFIED.
+
+## Materials
+
+### MH_Siding — DONE S1, gaps listed below
+- Source: ambientCG **WoodSiding001** (dark weathered horizontal siding),
+  https://ambientcg.com/a/WoodSiding001 — **CC0 1.0, no attribution owed**.
+- Files: `textures/siding/WoodSiding001_2K-JPG_Color.jpg` (2048², 2,963,640 B),
+  `..._NormalGL.jpg` (8,277,534 B). Staged 1K: `READY_TO_DRAG/MH_Siding_Diff_1K.jpg`,
+  `MH_Siding_NormalGL_1K.jpg`. Extra maps in folder (AO/roughness/etc.) unused.
+- Base Color: **white (1,1,1,1)**. GUID on box: `dd1146c50345428bb0b3392c326c61e9`.
+- Done: MonsterHouse_Facade ×2 (verify live instances), SidingWrinkle_Centre/L2/R2.
+- **Assign next (12):** LowerWall, UpperWall, SideWall_West_Lower,
+  SideWall_West_Upper, SideWall_East_Lower, SideWall_East_Upper,
+  SideSidingWrinkle_W2, SideSidingWrinkle_E2, BackSidingWrinkle_L,
+  EyeDormerBox_Right, GableEnd_West, GableEnd_East.
+
+### MH_SidingDark — DONE S1, gaps below
+- Same WoodSiding001 maps as MH_Siding. Base Color **0.7× grey**
+  (`B3B3B3`). GUID: `9db93b1df98f41b9a4c9097c3cf91483`. No separate files.
+- Done: SidingWrinkle_L1/R1, NosePoint_Hub.
+- **Assign next (8):** HouseFoundation, FoundationReturn_West,
+  FoundationReturn_East, BackWall_Lower, BackWall_Upper,
+  SideSidingWrinkle_W1, SideSidingWrinkle_E1, BackSidingWrinkle_R.
+
+### MH_Shingles — DONE S2, gaps below
+- Source: Poly Haven **roof_slates_02** (dark slate tiles),
+  https://polyhaven.com/a/roof_slates_02 — **CC0 1.0, no attribution owed**.
+- Files: `textures/roof-shingles/roof_slates_02_diff_2k.jpg` (2048², 1,838,933 B),
+  `roof_slates_02_nor_gl_2k.jpg` (2,919,261 B). Staged 1K:
+  `MH_Shingles_Diff_1K.jpg`, `MH_Shingles_NormalGL_1K.jpg`.
+- Base Color: white. Done: RoofFrontSlab, RoofRearSlab, MonsterHouse_Roof
+  (BuiltWorld instance — verify), SkirtShard_4.
+- **Assign next (15):** PorchRoof_WestHalf, PorchRoof_EastHalf,
+  PorchRoofPeak, DormerRoof_Right, ShingleSkirtBand, SkirtShard_1/2/3/5/6,
+  RidgeCap, ShingleScatter_1/2/3/4.
+- RoofHole_1/2: ambiguous — dark void, use a near-black tint duplicate
+  (MH_ShinglesDark) or leave; do not put bright shingles on a hole.
+
+### MH_PorchWood — DONE S3, gaps below
+- Source: ambientCG **Planks039** (old rough planks),
+  https://ambientcg.com/a/Planks039 — **CC0 1.0, no attribution owed**.
+- Files: `textures/porch-planks/Planks039_2K-JPG_Color.jpg` (2048×1024,
+  2,742,383 B), `..._NormalGL.jpg` (2,522,771 B). Staged:
+  `MH_PorchWood_Diff_1K.jpg` (1024×512), `MH_PorchWood_NormalGL_1K.jpg`.
+- Base Color: white. GUID: `a690faa42d3a1cb4da4266d8e1c78eb5`
+  (material lives at `Assets\Textures\MH_PorchWood.mat` on box).
+- Done: PorchFloor, PorchFloor_LowerJaw, PorchSteps, PorchPostSet, PorchRail_Low.
+- **Assign next (8):** HouseFloor_Main, SecondStoreySlab, Fence_South_W,
+  Fence_South_E, Fence_West, Fence_East, Fence_North_W, Fence_North_E.
+
+### MH_TrimWood — DONE S4, gaps below
+- Source: Poly Haven **rough_wood** (plain weathered wood),
+  https://polyhaven.com/a/rough_wood — **CC0 1.0, no attribution owed**.
+- Files: `textures/trim-wood/rough_wood_diff_2k.jpg` (2048², 2,223,327 B),
+  `rough_wood_nor_gl_2k.jpg` (2,520,021 B). Staged 1K:
+  `MH_TrimWood_Diff_1K.jpg`, `MH_TrimWood_NormalGL_1K.jpg`.
+- Base Color: white. GUID: `07d6567c791926b43a2ef0428e2a7534`.
+- Done: EaveBeam_West/CentreDip/East, RearEaveBeam, CornerBoard_West/East.
+- **Assign next (3):** CeilingBeam_1/2/3.
+
+### MH_BrickChimney — NEW, files ready, material to create
+- Source: ambientCG **Bricks073C** (dark grey brick), downloaded
+  2026-12-17, https://ambientcg.com/a/Bricks073C — **CC0 1.0, no
+  attribution owed**. Download: `Bricks073C_1K-JPG.zip`.
+- Files: `textures/chimney-brick/Bricks073C_1K-JPG_Color.jpg` (1024²,
+  1,547,414 B), `Bricks073C_1K-JPG_NormalGL.jpg` (2,254,749 B),
+  preview `Bricks073C.png`. Staged 1K: `MH_BrickChimney_Diff_1K.jpg`,
+  `MH_BrickChimney_NormalGL_1K.jpg`.
+- Base Color: white (set is already dark; tint down only if in-app shot
+  reads too bright).
+- **Assign (5):** ChimneyCrook_Base, ChimneyCrook_Band, ChimneyCrook_Elbow,
+  ChimneyCrook_Top, ChimneyCrook_Cap. (Chimney_Small is inactive — assign
+  only if ever activated.)
+
+### MH_Bark — NEW, files ready, material to create
+- Source: Poly Haven **tree_bark_03** (fissured bark), downloaded
+  2026-12-17, https://polyhaven.com/a/tree_bark_03 — **CC0 1.0, no
+  attribution owed**.
+- Files: `textures/tree-bark/tree_bark_03_diff_1k.jpg` (1024², 1,046,404 B),
+  `tree_bark_03_nor_gl_1k.jpg` (1,255,491 B). Staged 1K:
+  `MH_Bark_Diff_1K.jpg`, `MH_Bark_NormalGL_1K.jpg`.
+- Base Color: **dark tint ~0.5× grey** — near-black silhouettes, no green.
+- **Assign (11):** GnarledTree_Left_Trunk, GnarledBranch_L1/L2,
+  GnarledTree_Right_Trunk, GnarledBranch_R1/R2, GroveSilhouette_West/East,
+  TwistedTree, GnarledTree_West, GnarledTree_East.
+
+### MH_DoorWood — NEW duplicate, no new files
+- Duplicate MH_TrimWood in the editor, Base Color **dark red-brown tint**.
+- **Assign (1):** FrontDoor_Open. (Decision default from S5 run sheet;
+  LJ said texture everything 2026-12-17.)
+
+### MH_SignWood — NEW duplicate, no new files
+- Duplicate MH_PorchWood (Planks039), Base Color **lighter tint** so the
+  boards read at distance. Do NOT enlarge sign text without LJ's say-so.
+- **Assign (2):** LawnSign_KeepAway, LawnSign_Beware.
+
+### eyeorange — DONE, DO NOT TOUCH
+- Flat emissive, no texture files. Base + emission **#FFA63D**, URP Lit.
+- Pieces: EyeWindow_Left_Flat, EyeWindow_Right_4Pane (Element 0).
+  EyeHalo_Left/Right are point lights, no material.
+
+### toothgrey — DONE, DO NOT TOUCH
+- Flat color, no texture files. **#54646E**, URP Lit,
+  GUID `5c92de6938d25fb44886090aeaec8e78`.
+- Pieces: UpperTooth_1–9, LowerTooth_1–7 (16). Never white/even.
+
+## Drag-and-drop order (desktop session)
+
+1. **Reuse-material gaps first (zero downloads, materials already on box):**
+   MH_Siding 12 → MH_SidingDark 8 → MH_Shingles 15 → MH_PorchWood 8 →
+   MH_TrimWood 3. (46 pieces)
+2. **New materials from READY_TO_DRAG:** create MH_BrickChimney (5 pieces),
+   MH_Bark (11), then duplicates MH_DoorWood (1), MH_SignWood (2). (19 pieces)
+3. **Verify-only sweep:** PorchLantern_L/R, SmokeWisp, MistBand_Base
+   (never opaque-texture smoke/mist), interior/entry/game template pieces
+   spot-check Element 0 not None/pink (signs/screens keep UI materials),
+   anchors invisible (SpawnPoint, BotStation_*, HostSpot, etc.).
+4. Save, GUID-count diff vs scene backup, private re-upload to existing
+   Monster House world `6b1a1dc49e1d7fd48f621a9d` (green "Upload World to
+   Highrise" button → "Not Now"; no Release/Publish), in-app screenshots.
+5. Full session detail: `TEXTURE_S5_GAPS_RUNSHEET.md`; every-piece table:
+   `TEXTURE_COVERAGE_CHECK_2026-12-17.md` (231 cum6 entries: 38 done,
+   67 gap pieces above, 113 verify-in-scene, 8 leave, 5 inactive).
+
+## Gaps / honest status (2026-12-17)
+
+- **All 6 texture sets are downloaded and staged at 1K** (12 files in
+  READY_TO_DRAG). Nothing left to grab for the current piece list.
+- **Not yet done in Unity:** MH_BrickChimney, MH_Bark, MH_DoorWood,
+  MH_SignWood materials don't exist on the box yet; 67 gap pieces above
+  are unassigned until the desktop session runs. This doc is prep, not proof.
+- **No yard-ground piece exists** in the build file — ground is template
+  terrain outside BuiltWorld; verify in scene before inventing a material.
+- **Licenses:** every set here is CC0 — **no attribution owed** for any
+  texture in this library. (CC-BY OpenGameArt models elsewhere in the
+  project — Louis Brady, p0ss, cemkalyoncu — are dressing, not textures,
+  and still owe credit if ever used.)
+- **Sketchfab: 0/47 downloaded**, needs LJ's own sign-in, 3 must-have
+  licenses unverified. Not needed for textures; dressing only.
+- Facade gate remains UNVERIFIED pending LJ's head-on in-app screenshot.
+  Sign text readability from spawn still unverified.
