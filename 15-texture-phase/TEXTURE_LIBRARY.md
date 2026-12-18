@@ -139,6 +139,36 @@ Refresh staging anytime: `python3 stage_textures.py` (regenerates
   build file, ground may be template terrain outside BuiltWorld). If the
   ground is not assignable, report that instead of inventing a piece.
 
+### MH_LawnGrassV2 — FIX 2026-12-18, supersedes MH_LawnGrass in-scene
+- LJ in-app verdict 2026-12-18: grass "weird" — flat near-black slab,
+  vertical streaking, no patchy dead-lawn read. Diagnosis: (1) diffuse
+  mean RGB (172,147,121) × 0.4 tint = ~(69,59,48) before lighting, and
+  the yard's top face gets only backlit moonlight + very low ambient —
+  crushed to black; (2) withered_grass blades are strongly directional,
+  and tiling (8,8) on the 40×30 cube makes anisotropic 5×3.75-unit
+  tiles, so blades comb into streaks at grazing angles; (3) the cube's
+  side faces squash the full texture into 0.04 height — pure streaks.
+- Fix set: `textures/lawn-grass-v2/lawn_dead_patchy_diff_1k.jpg` +
+  `lawn_dead_patchy_nor_gl_1k.jpg` (both 1024², validator-safe), derived
+  from the same CC0 withered_grass by `make_lawn_v2.py` (rotation-blend
+  kills directionality, brown↔olive patch variation, shadow lift; mean
+  RGB (180,158,104)). Staged: `MH_LawnGrassV2_Diff_1K.jpg`,
+  `MH_LawnGrassV2_NormalGL_1K.jpg`. Old set kept for rollback.
+- **Exact desktop settings:** URP Lit, Base Map V2 Diff, Normal Map V2
+  NormalGL (import: Normal map type, Wrap Repeat), **Base Color WHITE
+  `FFFFFF`** (brightness is baked in — do NOT re-apply the 666666 tint;
+  only if the in-app shot reads too bright, drop to `D9D9D9`), Metallic
+  0, **Smoothness 0.15** (0.5 gave specular streak sheen), Normal Scale
+  **0.35**, Tiling **(12,9)** — square 3.33-unit tiles on 40×30.
+- **Geometry (required, not optional):** replace the Lawn_Ground cube
+  (40×0.04×30) with a Unity **Plane** at the same centre (20,0.02,15),
+  scale **(4,1,3)** = 40×30, no rotation — a plane has no side faces to
+  streak. Keep/verify a collider so the avatar walks on it (Plane ships
+  with MeshCollider). If replacing is risky in-session, fallback: sink
+  the cube so only the top face shows (top at y=0.02, sides buried) —
+  but plane is preferred. Assign V2 material Element 0, read back.
+- Judge from LJ's next in-app shot; facade gate still UNVERIFIED.
+
 ### MH_Walkway — NEW 2026-12-17, files ready, material to create
 - Source: Poly Haven **concrete_floor_damaged_01** by Rob Tuytel
   (cracked/chipped/stained dark concrete),

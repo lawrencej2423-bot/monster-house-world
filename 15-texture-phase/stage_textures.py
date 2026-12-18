@@ -62,6 +62,12 @@ SETS = {
         "lawn-grass/withered_grass_diff_1k.jpg",
         "lawn-grass/withered_grass_nor_gl_1k.jpg",
     ),
+    # V2 2026-12-18: patchy dead-lawn derivative (make_lawn_v2.py) —
+    # replaces MH_LawnGrass in-scene; old set kept for rollback.
+    "MH_LawnGrassV2": (
+        "lawn-grass-v2/lawn_dead_patchy_diff_1k.jpg",
+        "lawn-grass-v2/lawn_dead_patchy_nor_gl_1k.jpg",
+    ),
     "MH_Walkway": (
         "walkway/concrete_floor_damaged_01_diff_1k.jpg",
         "walkway/concrete_floor_damaged_01_nor_gl_1k.jpg",
