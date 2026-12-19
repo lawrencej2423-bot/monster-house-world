@@ -22,3 +22,8 @@ READY    MH_Walkway_Diff_1K.jpg  <- textures/walkway/concrete_floor_damaged_01_d
 READY    MH_Walkway_NormalGL_1K.jpg  <- textures/walkway/concrete_floor_damaged_01_nor_gl_1k.jpg  [1024x1024 -> 1024x1024]
 READY    MH_WalkwayV2_Diff_1K.jpg  <- textures/walkway-v2/concrete_pale_diff_1k.jpg  [1024x1024 -> 1024x1024]
 READY    MH_WalkwayV2_NormalGL_1K.jpg  <- textures/walkway-v2/concrete_pale_nor_gl_1k.jpg  [1024x1024 -> 1024x1024]
+READY    MH_SidingHiCon_Diff_1K.jpg  <- textures/siding-hicon/siding_hicon_diff_1k.jpg  [1024x1024 -> 1024x1024]
+READY    MH_ToothWoodHi_Diff_1K.jpg  <- textures/tooth-wood-hi/tooth_wood_hi_diff_1k.jpg  [1024x1024 -> 1024x1024]
+READY    MH_SignKeepAway_Diff_1K.jpg  <- textures/sign-keepaway/sign_keepaway_diff_1k.jpg  [1024x1024 -> 1024x1024]
+READY    MH_SignBeware_Diff_1K.jpg  <- textures/sign-beware/sign_beware_diff_1k.jpg  [1024x1024 -> 1024x1024]
+READY    MH_DoorGlowTex_Diff_1K.jpg  <- textures/door-glow/door_glow_diff_1k.jpg  [1024x1024 -> 1024x1024]

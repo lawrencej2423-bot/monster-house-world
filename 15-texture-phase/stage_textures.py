@@ -78,6 +78,13 @@ SETS = {
         "walkway-v2/concrete_pale_diff_1k.jpg",
         "walkway-v2/concrete_pale_nor_gl_1k.jpg",
     ),
+    # 70% likeness push 2026-12-19 (make_70_push.py): diffuse-only sets,
+    # normals REUSED from library (MH_Siding/MH_TrimWood/MH_PorchWood).
+    "MH_SidingHiCon": ("siding-hicon/siding_hicon_diff_1k.jpg", None),
+    "MH_ToothWoodHi": ("tooth-wood-hi/tooth_wood_hi_diff_1k.jpg", None),
+    "MH_SignKeepAway": ("sign-keepaway/sign_keepaway_diff_1k.jpg", None),
+    "MH_SignBeware": ("sign-beware/sign_beware_diff_1k.jpg", None),
+    "MH_DoorGlowTex": ("door-glow/door_glow_diff_1k.jpg", None),
 }
 # Fallback globs if primary pattern misses (diffuse/normal naming varies).
 FALLBACKS = {
@@ -115,6 +122,8 @@ def main():
     lines, missing = [], []
     for material, (diff_pat, norm_pat) in SETS.items():
         for kind, pat in (("Diff", diff_pat), ("NormalGL", norm_pat)):
+            if pat is None:
+                continue  # diffuse-only set; normal reused from library
             src = resolve(pat)
             if src is None and material in FALLBACKS:
                 src = resolve(FALLBACKS[material][0 if kind == "Diff" else 1])
