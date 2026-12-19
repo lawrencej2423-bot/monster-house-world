@@ -185,6 +185,36 @@ Refresh staging anytime: `python3 stage_textures.py` (regenerates
   exact names in-scene; do not confuse with the yard placeholder
   duplicates slated for deactivation (white-pillars list).
 
+### MH_WalkwayV2 — FIX 2026-12-18, supersedes MH_Walkway in-scene
+- LJ yard shot 2026-12-18: lawn still dark green-black, walkway value
+  separation failing. Diagnosis in `LAWN_V3_2026-12-18.md` (ec2-setup):
+  the yard sits in the house's moon shadow with near-zero ambient, so
+  diffuse brightness alone cannot lift anything there — emission lift
+  on the material is the fix. V1 walkway diffuse mean RGB (79,67,53)
+  is too dark/warm to separate even with emission (would need HDR
+  emission >1.0, glow risk), so V2 is a brighter bake.
+- Fix set: `textures/walkway-v2/concrete_pale_diff_1k.jpg` (1024²,
+  mean RGB (124,123,122) pale neutral grey, cracks/stains kept) +
+  `concrete_pale_nor_gl_1k.jpg` (V1 normal, unchanged), derived from
+  the same CC0 concrete_floor_damaged_01 by `make_walkway_v2.py`
+  (gamma lift + desaturate + slight cool shift). Staged:
+  `MH_WalkwayV2_Diff_1K.jpg`, `MH_WalkwayV2_NormalGL_1K.jpg`.
+  Old set kept for rollback.
+- **Exact desktop settings:** URP Lit, Base Map V2 Diff, Normal Map V2
+  NormalGL (import: Normal map type, Wrap Repeat), Base Color WHITE
+  `FFFFFF`, Metallic 0, Smoothness **0.2**, Normal Scale **0.5**,
+  Tiling **(2,6)** on AisleWalkway / (1,1) slabs (unchanged from V1).
+  **Emission ON: Emission Map = MH_WalkwayV2_Diff, Emission Color
+  (0.34, 0.35, 0.37)** — pale concrete reads above the lawn in shadow
+  without glowing. Assign Element 0 to StreetSidewalk, AisleWalkway,
+  FrontWalkway_NorthLink, read back.
+- **Lawn V3 is a material-only change, no new files:** on the existing
+  MH_LawnGrassV2 material set **Emission ON, Emission Map =
+  MH_LawnGrassV2_Diff (already in Assets/Textures), Emission Color
+  (0.115, 0.11, 0.085)**; everything else unchanged (white tint,
+  tiling (12,9), smoothness 0.15, normal scale 0.35). Full diagnosis
+  and ranked alternatives: `LAWN_V3_2026-12-18.md`.
+
 ### MH_DoorWood — NEW duplicate, no new files
 - Duplicate MH_TrimWood in the editor, Base Color **dark red-brown tint**.
 - **Assign (1):** FrontDoor_Open. (Decision default from S5 run sheet;

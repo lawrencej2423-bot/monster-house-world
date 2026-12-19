@@ -72,6 +72,12 @@ SETS = {
         "walkway/concrete_floor_damaged_01_diff_1k.jpg",
         "walkway/concrete_floor_damaged_01_nor_gl_1k.jpg",
     ),
+    # V2 2026-12-18: pale-concrete derivative (make_walkway_v2.py) —
+    # value separation from lawn in house shadow; old set kept.
+    "MH_WalkwayV2": (
+        "walkway-v2/concrete_pale_diff_1k.jpg",
+        "walkway-v2/concrete_pale_nor_gl_1k.jpg",
+    ),
 }
 # Fallback globs if primary pattern misses (diffuse/normal naming varies).
 FALLBACKS = {
