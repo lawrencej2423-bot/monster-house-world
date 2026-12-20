@@ -27,3 +27,9 @@ READY    MH_ToothWoodHi_Diff_1K.jpg  <- textures/tooth-wood-hi/tooth_wood_hi_dif
 READY    MH_SignKeepAway_Diff_1K.jpg  <- textures/sign-keepaway/sign_keepaway_diff_1k.jpg  [1024x1024 -> 1024x1024]
 READY    MH_SignBeware_Diff_1K.jpg  <- textures/sign-beware/sign_beware_diff_1k.jpg  [1024x1024 -> 1024x1024]
 READY    MH_DoorGlowTex_Diff_1K.jpg  <- textures/door-glow/door_glow_diff_1k.jpg  [1024x1024 -> 1024x1024]
+READY    MH_SidingV3_Diff_1K.jpg  <- MH_SidingHiCon (CC0 deriv, value/contrast lift, blue-grey) [1024x1024] iter3
+READY    MH_BarkV3_Diff_1K.jpg  <- MH_Bark (CC0 deriv, gnarl contrast, cold lift) [1024x1024] iter3
+READY    MH_ShinglesV3_Diff_1K.jpg  <- MH_Shingles (CC0 deriv, slate lift) [1024x1024] iter3
+READY    MH_LawnV3_Diff_1K.jpg  <- MH_LawnGrassV2 (CC0 deriv, dead brown-olive, no black crush) [1024x1024] iter3
+READY    MH_SignWoodV3_Diff_1K.jpg  <- MH_TrimWood (CC0 deriv, pale weathered) [1024x1024] iter3
+READY    MH_ToothV3_Diff_1K.jpg  <- MH_ToothWoodHi (CC0 deriv, grey-blue lift) [1024x1024] iter3
